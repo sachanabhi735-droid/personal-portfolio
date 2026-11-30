@@ -1,0 +1,84 @@
+:root {
+  --bg: #fbfaf7;
+  --tint: #eeeaf7;
+  --text: #1d1b2b;
+  --muted: #5b5870;
+  --accent: #3b2fa0;
+  --accent-text: #ffffff;
+  --highlight: #ff7a59;
+  --line: #d7d2e6;
+  --card: #ffffff;
+  --head: "Trebuchet MS", "Segoe UI", sans-serif;
+  --body: Georgia, "Times New Roman", serif;
+}
+[data-theme="dark"] {
+  --bg: #14131c;
+  --tint: #1c1a29;
+  --text: #ece9f7;
+  --muted: #a9a4c2;
+  --accent: #a99cff;
+  --accent-text: #14131c;
+  --line: #2f2c44;
+  --card: #1f1d2e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.65 var(--body); }
+h1, h2, h3, .logo, nav, .btn, label { font-family: var(--head); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text); margin-right: auto; }
+nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .95rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.icon-btn { font: 600 .85rem var(--head); background: none; color: var(--text); border: 2px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+section { padding: 64px 0; }
+.tint { background: var(--tint); }
+h2 { font-size: 1.9rem; margin: 0 0 20px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.two-col { display: grid; grid-template-columns: 220px 1fr; gap: 24px 40px; align-items: start; }
+.two-col h2 { margin: 0; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.hero { padding: 88px 0 72px; }
+.hello { font: 700 1.1rem var(--head); color: var(--highlight); margin: 0 0 8px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; margin: 0; max-width: 16ch; }
+.lead { color: var(--muted); max-width: 52ch; margin: 20px 0 28px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-text); border: 2px solid var(--accent); border-radius: 8px; padding: 12px 22px; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--accent); }
+
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 520px; }
+.skills li { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 12px; }
+.skills span { font-family: var(--head); font-weight: 600; }
+meter { width: 100%; height: 14px; }
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 0 0 20px 18px; }
+.timeline li::before { content: ""; position: absolute; left: -30px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--highlight); border: 3px solid var(--accent); }
+.timeline b { display: block; font-family: var(--head); }
+.timeline span { color: var(--muted); }
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.card p { margin: 0 0 10px; }
+.tags { color: var(--muted); font-size: .9rem; }
+
+form { max-width: 480px; }
+.field { margin-bottom: 18px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input, textarea { width: 100%; font: 1rem var(--body); padding: 11px 12px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+input.invalid, textarea.invalid { border-color: #d6336c; }
+.error { color: #d6336c; font-size: .9rem; margin: 6px 0 0; min-height: 1.2em; }
+.status { margin-top: 14px; font-weight: 600; color: var(--accent); }
+
+footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
